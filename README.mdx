@@ -1,0 +1,91 @@
+# 🧩 AutoCAD Python Plugin (CAD Toy)
+
+A lightweight Python-based tool to generate and update simple parametric shapes inside AutoCAD using a minimal UI and JSON-like parameters.
+
+---
+
+## ✨ Features
+
+- 📐 Parametric shape generation using 3 base points (skeleton)
+- 📏 Adjustable dimensions:
+  - `h` → height
+  - `l` → length
+- 🧱 Thickness control:
+  - `tl` → leg thickness
+  - `th` → head thickness
+- ↔️ Offset modes:
+  - `positive`
+  - `negative`
+  - `both sides`
+- 🧵 Closed polyline generation
+- 🎨 Hatch support for filled shapes
+- 🔄 Redraw/update existing geometry
+- 🖥️ Simple Tkinter-based UI
+
+---
+
+## 🏗️ Project Structure
+
+```
+.
+├── main.py
+├── ui.py
+├── cad_adapter.py
+├── requirements.txt
+└── README.mdx
+```
+
+---
+
+## ⚙️ How It Works
+
+1. User inputs parameters from UI
+2. UI sends structured data to `main.py`
+3. Geometry is calculated in Python
+4. Final shape is passed to AutoCAD via adapter
+5. A closed polyline is created and optionally hatched
+
+---
+
+## 📦 Requirements
+
+- Python 3.10+
+- AutoCAD installed
+
+```bash
+pip install pyautocad pywin32
+```
+
+---
+
+## 🚀 Usage
+
+```bash
+python ui.py
+```
+
+Example input:
+
+```json
+{
+  "h": 100,
+  "l": 200,
+  "tl": 10,
+  "th": 20,
+  "offset_type": "both"
+}
+```
+
+---
+
+## 🧠 Design Philosophy
+
+- Geometry in Python (clean + testable)
+- AutoCAD فقط برای نمایش
+- Fully parametric
+
+---
+
+## 📄 License
+
+MIT
